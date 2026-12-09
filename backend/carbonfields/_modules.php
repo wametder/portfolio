@@ -37,6 +37,15 @@ Container::make('post_meta', 'Module')
                     ->set_type(['image', 'video'])
                     ->set_required(),
               ])
+              ->add_fields('legal_text', 'Rechtstext (Datenschutz, Impressum)', [
+                Field::make('image', 'illustration', 'Illustration'),
+                Field::make('text', 'title', 'Titel')->set_required(),
+                Field::make('textarea', 'lead', 'Lead'),
+                Field::make('rich_text', 'rich_text', 'Text')->set_required(),
+                Field::make('file', 'file', 'Bild / Video')
+                    ->set_type(['image', 'video'])
+                    ->set_help_text('Optional. Ohne Bild/Video wird der Text zentriert angezeigt.'),
+              ])
               ->set_layout('tabbed-vertical')
     ]);
 // todo: add new modules here
@@ -63,6 +72,10 @@ function render_modules (): void {
             case 'about_me':
                 $module['illustration'] = get_media_by_id($module['illustration'], 'full');
                 $module['file'] = get_media_by_id($module['file'], 'full');
+                break;
+            case 'legal_text':
+                $module['illustration'] = !empty($module['illustration']) ? get_media_by_id($module['illustration'], 'full') : false;
+                $module['file'] = !empty($module['file']) ? get_media_by_id($module['file'], 'full') : false;
                 break;
                 // todo: add data modifications for modules here as a new case
         }
