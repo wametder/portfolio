@@ -9,9 +9,10 @@
     --color-orange: #FFA20B;
     --color-purple: #900AFF;
     --color-green: #0AFF66;
-    --color-grey: #D9D9D9;
+    --color-grey: #ffffff;
     /* gaps & sizes */
     --gap-around: 40px;
+    --frame-size: 40px; /* Höhe des Footers = Breite der lila Linien links/rechts */
     /* font families */
     --font-family-falaro: 'Falaro', serif;
     --font-family-poppins: 'Poppins-Regular', sans-serif;
@@ -20,6 +21,11 @@
     --font-h2: normal 20px/120% var(--font-family-poppins) ;
 }
 
+
+/* Lila Rahmen links und rechts, gleich breit wie der Footer hoch ist */
+body {
+    border-inline: var(--frame-size) solid var(--color-purple);
+}
 
 /* Styling of all available layout components. */
 [data-layout="header"] {
@@ -58,22 +64,21 @@
     }
 }
 
-/* Footer: Band aus der globalen Illustration (Illustration_Gesicht), darüber zentriert der Copyright-Text */
+/* Footer: schmales lila Band mit zentriertem Copyright-Text */
 [data-layout="footer"] {
-    --footer-height: 100px;
     position: relative;
     z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: var(--footer-height);
+    height: var(--frame-size);
     padding: 0 var(--gap-around);
-    /* Illustration einmal über den ganzen Footer, Seitenverhältnis bleibt erhalten (kein Verziehen, keine Wiederholung) */
-    background: var(--footer-band, none) center / cover no-repeat, var(--color-grey);
+    background-color: var(--color-purple);
     .copyright {
         position: relative;
         color: var(--color-green);
         font: var(--font-h1);
+        font-size: small;
         text-align: center;
         white-space: nowrap;
     }
@@ -84,18 +89,19 @@
     width: 100%;
     height: 100%;
 }
-[data-page ="project"] {
+/* Projektseiten und Rechtstexte (Datenschutz, Impressum) teilen sich dasselbe Layout */
+:is([data-page="project"], [data-module="legal_text"]) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 520px));
     justify-content: center;
     align-items: center;
     gap: clamp(40px, 8vw, 140px);
-    min-height: calc(100vh - 146px);
+    min-height: calc(100vh - 86px);
     padding: clamp(60px, 10vw, 150px) clamp(40px, 12vw, 180px);
     background: var(--color-grey);
     color: var(--color-orange);
 
-    .project-info {
+    :is(.project-info, .legal-info) {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -173,6 +179,11 @@
         max-height: 70vh;
         border: 0;
     }
+}
+
+/* Rechtstext ohne Bild/Video: nur eine, etwas breitere Textspalte */
+[data-module="legal_text"].legal_text--no-media {
+    grid-template-columns: minmax(0, 720px);
 }
 
 /* Styling of all available module components. */
@@ -370,7 +381,7 @@ body:has(.work-wheel) {
     justify-content: center;
     align-items: center;
     gap: clamp(40px, 8vw, 140px);
-    min-height: calc(100vh - 146px);
+    min-height: calc(100vh - 86px);
     padding: clamp(60px, 10vw, 150px) clamp(40px, 12vw, 180px);
     background: var(--color-grey);
     color: var(--color-orange);
@@ -425,7 +436,7 @@ body:has(.work-wheel) {
         width: 100%;
         aspect-ratio: 1 / 1;
         max-height: 70vh;
-        background: #5b5b5b;
+        background: var(--color-grey);
         overflow: hidden;
     }
 
@@ -518,11 +529,14 @@ body:has(.work-wheel) {
         }
     }
 
+    :root {
+        --frame-size: 32px;
+    }
+
     [data-layout="footer"] {
-        --footer-height: 48px;
         padding: 0 16px;
         .copyright {
-            font-size: 18px;
+            font-size: 14px;
         }
     }
 
@@ -541,13 +555,13 @@ body:has(.work-wheel) {
         }
     }
 
-    [data-page="project"] {
+    :is([data-page="project"], [data-module="legal_text"]) {
         grid-template-columns: 1fr;
         gap: 50px;
         min-height: auto;
         padding: 60px 30px;
 
-        .project-info {
+        :is(.project-info, .legal-info) {
             max-width: none;
         }
 
